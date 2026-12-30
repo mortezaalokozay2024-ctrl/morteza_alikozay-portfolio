@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morteza Alokozay — CV & Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <nav class="topbar">
+    <div class="container nav-inner">
+      <div class="brand-mark">MA<span>.</span></div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-view="cv" id="nav-cv">CV & Profile</button>
+        <button class="nav-btn" data-view="projects" id="nav-projects">Projects</button>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="lang-toggle">FA / دری</button>
+        <button class="print-btn" id="print-btn" onclick="window.print()">PDF / Print</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- VIEW 1: CV & Personal Profile -->
+  <section id="view-cv" class="view active container">
+    <div class="profile-card">
+      <div class="photo-frame">
+        <img id="profile-photo" class="profile-photo" src="images/profile.jpg" alt="Morteza Alokozay"
+             onerror="this.src='https://via.placeholder.com/240x240/111827/38bdf8?text=MA'">
+      </div>
+      <div class="profile-info">
+        <span class="eyebrow" id="profile-eyebrow">Curriculum Vitae</span>
+        <h1 id="profile-name"></h1>
+        <p class="role" id="profile-role"></p>
+        <p class="location" id="profile-location"></p>
+        <div class="contact-row" id="profile-contact"></div>
+        <div class="cta-row">
+          <button class="btn primary" id="go-projects-btn">View All Projects →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-sections">
+      <article class="cv-box">
+        <h2 id="lbl-summary"></h2>
+        <p id="profile-bio"></p>
+      </article>
+
+      <article class="cv-box">
+        <h2 id="lbl-objective"></h2>
+        <p id="profile-objective"></p>
+      </article>
+
+      <article class="cv-box">
+        <h2 id="lbl-education"></h2>
+        <div id="profile-education"></div>
+      </article>
+
+      <article class="cv-box">
+        <h2 id="lbl-experience"></h2>
+        <p id="profile-experience"></p>
+      </article>
+
+      <article class="cv-box full-span">
+        <h2 id="lbl-skills"></h2>
+        <div class="skills-groups" id="profile-skills"></div>
+      </article>
+
+      <article class="cv-box">
+        <h2 id="lbl-languages"></h2>
+        <ul class="cv-list" id="profile-languages"></ul>
+      </article>
+
+      <article class="cv-box">
+        <h2 id="lbl-interests"></h2>
+        <div class="skills" id="profile-interests"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 2: Projects Hub (Completed vs In-Progress) -->
+  <section id="view-projects" class="view container">
+    <div class="section-head">
+      <h2 id="projects-heading"></h2>
+      <p id="projects-sub"></p>
+    </div>
+    <div class="hub-grid">
+      <button class="hub-card" onclick="navigate('completed')">
+        <span class="hub-tag" id="hub-completed-tag"></span>
+        <h3 id="hub-completed-title"></h3>
+        <p id="hub-completed-desc"></p>
+      </button>
+      <button class="hub-card" onclick="navigate('in-progress')">
+        <span class="hub-tag warn" id="hub-progress-tag"></span>
+        <h3 id="hub-progress-title"></h3>
+        <p id="hub-progress-desc"></p>
+      </button>
+    </div>
+  </section>
+
+  <!-- VIEW 3: Completed Categories (Websites vs Laptop Installable Apps) -->
+  <section id="view-completed" class="view container">
+    <button class="btn secondary back-btn" onclick="navigate('projects')" id="back-to-hub"></button>
+    <div class="section-head">
+      <h2 id="completed-heading"></h2>
+      <p id="completed-sub"></p>
+    </div>
+    <div class="hub-grid">
+      <button class="hub-card" onclick="navigate('list', 'completed', 'web')">
+        <span class="hub-tag" id="cat-web-tag"></span>
+        <h3 id="cat-web-title"></h3>
+        <p id="cat-web-desc"></p>
+      </button>
+      <button class="hub-card" onclick="navigate('list', 'completed', 'desktop')">
+        <span class="hub-tag" id="cat-desktop-tag"></span>
+        <h3 id="cat-desktop-title"></h3>
+        <p id="cat-desktop-desc"></p>
+      </button>
+    </div>
+  </section>
+
+  <!-- VIEW 4: Project Titles Only List -->
+  <section id="view-list" class="view container">
+    <button class="btn secondary back-btn" id="back-from-list"></button>
+    <div class="section-head">
+      <h2 id="list-heading"></h2>
+    </div>
+    <div class="project-index-list" id="project-index-list"></div>
+  </section>
+
+  <!-- VIEW 5: Single Project Detail Page -->
+  <section id="view-detail" class="view container">
+    <button class="btn secondary back-btn" id="back-from-detail"></button>
+    <article class="detail-card" id="project-detail"></article>
+  </section>
+
+  <!-- FULLSCREEN MOBILE-LIKE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-counter" id="lb-counter"></div>
+    </div>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <script>
+    let DATA = null;
+    let lang = 'en';
+    let routeState = { view: 'cv', status: null, category: null, projectId: null };
+    let lbState = { images: [], title: '', index: 0, touchStartX: 0 };
+
+    const UI = {
+      en: {
+        eyebrow: 'Curriculum Vitae',
+        navCv: 'CV & Profile',
+        navProjects: 'Projects',
+        langToggle: 'FA / دری',
+        printBtn: 'PDF / Print',
+        viewProjects: 'View Projects →',
+        summary: 'Professional Summary',
+        objective: 'Professional Objective',
+        education: 'Education',
+        eduLevel: 'Current Academic Level',
+        eduLoc: 'Location',
+        experience: 'Work Experience',
+        skills: 'Technical Skills',
+        languages: 'Languages',
+        interests: 'Professional Interests',
+        projectsHeading: 'Projects',
+        projectsSub: 'Choose completed projects or in-progress projects.',
+        hubCompletedTag: 'Ready',
+        hubCompletedTitle: 'Completed Projects',
+        hubCompletedDesc: 'Finished websites and laptop installable desktop applications.',
+        hubProgressTag: 'In Progress',
+        hubProgressTitle: 'In-Progress Projects',
+        hubProgressDesc: 'Projects currently under active development.',
+        backToHub: '← Back to Projects',
+        completedHeading: 'Completed Projects',
+        completedSub: 'Select a platform category.',
+        catWebTag: 'Web',
+        catWebTitle: 'Websites',
+        catWebDesc: 'Web-based systems and applications.',
+        catDesktopTag: 'Laptop Apps',
+        catDesktopTitle: 'Laptop Installable Apps',
+        catDesktopDesc: 'Desktop software packages for Windows / laptops.',
+        backList: '← Back',
+        backDetail: '← Back to Project List',
+        emptyList: 'No projects in this section yet.',
+        openDemo: 'Watch Demo Video',
+        featuresTitle: 'Key Features',
+        techTitle: 'Technologies',
+        galleryTitle: 'Project Images (Tap any image for fullscreen)',
+        whatsapp: 'WhatsApp',
+        email: 'Email',
+        phone: 'Phone',
+        statusCompleted: 'Completed',
+        statusProgress: 'In Progress',
+        catWebBadge: 'Website',
+        catDesktopBadge: 'Laptop App'
+      },
+      fa: {
+        eyebrow: 'رزومه حرفه‌ای',
+        navCv: 'رزومه و پروفایل',
+        navProjects: 'پروژه‌ها',
+        langToggle: 'EN',
+        printBtn: 'چاپ / PDF',
+        viewProjects: '← مشاهده پروژه‌ها',
+        summary: 'خلاصه حرفه‌ای',
+        objective: 'هدف حرفه‌ای',
+        education: 'تحصیلات',
+        eduLevel: 'سطح تحصیلی فعلی',
+        eduLoc: 'موقعیت',
+        experience: 'سابقه کاری',
+        skills: 'مهارت‌های فنی',
+        languages: 'زبان‌ها',
+        interests: 'علایق حرفه‌ای',
+        projectsHeading: 'پروژه‌ها',
+        projectsSub: 'بخش پروژه‌های تکمیل‌شده یا نیمه‌کاره را انتخاب کنید.',
+        hubCompletedTag: 'تکمیل‌شده',
+        hubCompletedTitle: 'پروژه‌های تکمیل‌شده',
+        hubCompletedDesc: 'وب‌سایت‌ها و برنامه‌های نصبی آماده روی لپ‌تاپ.',
+        hubProgressTag: 'نیمه‌کاره',
+        hubProgressTitle: 'پروژه‌های نیمه‌کاره',
+        hubProgressDesc: 'پروژه‌هایی که در حال توسعه هستند.',
+        backToHub: 'بازگشت به بخش پروژه‌ها →',
+        completedHeading: 'پروژه‌های تکمیل‌شده',
+        completedSub: 'نوع سیستم را انتخاب کنید.',
+        catWebTag: 'وب',
+        catWebTitle: 'وب‌سایت‌ها',
+        catWebDesc: 'سیستم‌ها و اپلیکیشن‌های تحت وب.',
+        catDesktopTag: 'برنامه نصبی',
+        catDesktopTitle: 'برنامه‌های نصبی لپ‌تاپ',
+        catDesktopDesc: 'نرم‌افزارهای دسکتاپ قابل نصب روی لپ‌تاپ.',
+        backList: 'بازگشت →',
+        backDetail: 'بازگشت به لیست پروژه‌ها →',
+        emptyList: 'در این بخش هنوز پروژه‌ای ثبت نشده است.',
+        openDemo: 'مشاهده ویدیوی دمو',
+        featuresTitle: 'امکانات کلیدی',
+        techTitle: 'تکنولوژی‌ها',
+        galleryTitle: 'تصاویر پروژه (برای نمایش تمام‌صفحه روی هر عکس بزنید)',
+        whatsapp: 'واتس‌اپ',
+        email: 'ایمیل',
+        phone: 'تماس',
+        statusCompleted: 'تکمیل‌شده',
+        statusProgress: 'نیمه‌کاره',
+        catWebBadge: 'وب‌سایت',
+        catDesktopBadge: 'برنامه نصبی لپ‌تاپ'
+      }
+    };
+
+    async function init() {
+      const res = await fetch('projects.json');
+      DATA = await res.json();
+      bindEvents();
+      applyLanguage();
+      routeFromHash();
+    }
+
+    function bindEvents() {
+      document.getElementById('nav-cv').onclick = () => navigate('cv');
+      document.getElementById('nav-projects').onclick = () => navigate('projects');
+      document.getElementById('go-projects-btn').onclick = () => navigate('projects');
+      document.getElementById('lang-toggle').onclick = () => {
+        lang = lang === 'en' ? 'fa' : 'en';
+        applyLanguage();
+        renderCurrentRoute();
+      };
+
+      document.getElementById('back-from-list').onclick = () => {
+        if (routeState.status === 'completed') navigate('completed');
+        else navigate('projects');
+      };
+
+      document.getElementById('back-from-detail').onclick = () => {
+        if (routeState.projectId) {
+          const p = DATA.projects.find(x => x.id === routeState.projectId);
+          if (p) {
+            navigate('list', p.status, p.status === 'completed' ? p.category : null);
+            return;
+          }
+        }
+        navigate('projects');
+      };
+
+      // Lightbox controls
+      document.getElementById('lb-close').onclick = closeLightbox;
+      document.getElementById('lb-prev').onclick = () => stepLightbox(lang === 'fa' ? 1 : -1);
+      document.getElementById('lb-next').onclick = () => stepLightbox(lang === 'fa' ? -1 : 1);
+      document.getElementById('lightbox').onclick = (e) => {
+        if (e.target.id === 'lightbox' || e.target.id === 'lb-stage') closeLightbox();
+      };
+
+      const stage = document.getElementById('lb-stage');
+      stage.addEventListener('touchstart', (e) => {
+        lbState.touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - lbState.touchStartX;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) stepLightbox(1);
+          else stepLightbox(-1);
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('lightbox');
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      });
+
+      window.addEventListener('hashchange', routeFromHash);
+    }
+
+    function applyLanguage() {
+      const t = UI[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      const map = {
+        'profile-eyebrow': t.eyebrow,
+        'nav-cv': t.navCv,
+        'nav-projects': t.navProjects,
+        'lang-toggle': t.langToggle,
+        'print-btn': t.printBtn,
+        'go-projects-btn': t.viewProjects,
+        'lbl-summary': t.summary,
+        'lbl-objective': t.objective,
+        'lbl-education': t.education,
+        'lbl-experience': t.experience,
+        'lbl-skills': t.skills,
+        'lbl-languages': t.languages,
+        'lbl-interests': t.interests,
+        'projects-heading': t.projectsHeading,
+        'projects-sub': t.projectsSub,
+        'hub-completed-tag': t.hubCompletedTag,
+        'hub-completed-title': t.hubCompletedTitle,
+        'hub-completed-desc': t.hubCompletedDesc,
+        'hub-progress-tag': t.hubProgressTag,
+        'hub-progress-title': t.hubProgressTitle,
+        'hub-progress-desc': t.hubProgressDesc,
+        'back-to-hub': t.backToHub,
+        'completed-heading': t.completedHeading,
+        'completed-sub': t.completedSub,
+        'cat-web-tag': t.catWebTag,
+        'cat-web-title': t.catWebTitle,
+        'cat-web-desc': t.catWebDesc,
+        'cat-desktop-tag': t.catDesktopTag,
+        'cat-desktop-title': t.catDesktopTitle,
+        'cat-desktop-desc': t.catDesktopDesc,
+        'back-from-list': t.backList,
+        'back-from-detail': t.backDetail
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+    }
+
+    function navigate(view, status = null, category = null, projectId = null) {
+      if (view === 'detail' && projectId) {
+        location.hash = `#project=${encodeURIComponent(projectId)}`;
+      } else if (view === 'list') {
+        location.hash = category
+          ? `#list=${status}/${category}`
+          : `#list=${status}`;
+      } else if (view === 'completed') {
+        location.hash = '#completed';
+      } else if (view === 'in-progress') {
+        location.hash = '#list=in_progress';
+      } else if (view === 'projects') {
+        location.hash = '#projects';
+      } else {
+        location.hash = '#cv';
+      }
+    }
+
+    function routeFromHash() {
+      const h = location.hash || '#cv';
+      if (h.startsWith('#project=')) {
+        routeState = { view: 'detail', projectId: decodeURIComponent(h.replace('#project=', '')) };
+      } else if (h.startsWith('#list=')) {
+        const parts = h.replace('#list=', '').split('/');
+        routeState = { view: 'list', status: parts[0], category: parts[1] || null };
+      } else if (h === '#completed') {
+        routeState = { view: 'completed' };
+      } else if (h === '#projects') {
+        routeState = { view: 'projects' };
+      } else {
+        routeState = { view: 'cv' };
+      }
+      renderCurrentRoute();
+    }
+
+    function showView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${name}`).classList.add('active');
+      document.getElementById('nav-cv').classList.toggle('active', name === 'cv');
+      document.getElementById('nav-projects').classList.toggle('active', name !== 'cv');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentRoute() {
+      showView(routeState.view);
+      if (routeState.view === 'cv') renderProfile();
+      if (routeState.view === 'list') renderProjectTitlesList();
+      if (routeState.view === 'detail') renderDetail();
+    }
+
+    function renderProfile() {
+      const p = DATA.profile;
+      const t = UI[lang];
+      document.getElementById('profile-photo').src = encodeURI(p.photo);
+      document.getElementById('profile-name').textContent = p.name[lang];
+      document.getElementById('profile-role').textContent = p.role[lang];
+      document.getElementById('profile-location').textContent = `📍 ${p.location[lang]}`;
+      document.getElementById('profile-bio').textContent = p.bio[lang];
+      document.getElementById('profile-objective').textContent = p.objective[lang];
+      document.getElementById('profile-experience').textContent = p.experience[lang];
+
+      document.getElementById('profile-education').innerHTML = `
+        <p class="edu-degree">${p.education.degree[lang]}</p>
+        <ul class="cv-list">
+          <li>${t.eduLevel}: ${p.education.level[lang]}</li>
+          <li>${t.eduLoc}: ${p.education.location[lang]}</li>
+        </ul>
+      `;
+
+      document.getElementById('profile-skills').innerHTML = p.skills_groups.map(g => `
+        <div class="skill-group">
+          <h3>${g.title[lang]}</h3>
+          <div class="skills">${g.items.map(s => `<span class="chip">${s}</span>`).join('')}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('profile-languages').innerHTML = p.languages.map(l =>
+        `<li><strong>${l.name[lang]}:</strong> ${l.level[lang]}</li>`
+      ).join('');
+
+      document.getElementById('profile-interests').innerHTML =
+        p.interests[lang].map(i => `<span class="chip">${i}</span>`).join('');
+
+      document.getElementById('profile-contact').innerHTML = `
+        <span class="contact-pill">📞 <strong>${t.phone}:</strong> <span dir="ltr">${p.contact.phone}</span></span>
+        <span class="contact-pill">📧 <strong>${t.email}:</strong> <span dir="ltr">${p.contact.email}</span></span>
+        <a class="contact-pill link" href="${p.contact.whatsapp}" target="_blank" rel="noopener">${t.whatsapp} ↗</a>
+      `;
+    }
+
+    function renderProjectTitlesList() {
+      const t = UI[lang];
+      const { status, category } = routeState;
+      const items = DATA.projects.filter(p => {
+        if (status && p.status !== status) return false;
+        if (category && p.category !== category) return false;
+        return true;
+      });
+
+      const heading = status === 'in_progress'
+        ? t.hubProgressTitle
+        : (category === 'web' ? t.catWebTitle : t.catDesktopTitle);
+      document.getElementById('list-heading').textContent = heading;
+
+      const list = document.getElementById('project-index-list');
+      if (!items.length) {
+        list.innerHTML = `<div class="cv-box"><p>${t.emptyList}</p></div>`;
+        return;
+      }
+
+      // فقط عنوان (اسم پروژه) نمایش داده می‌شود
+      list.innerHTML = items.map((proj, idx) => `
+        <button class="project-row title-only" onclick="navigate('detail', null, null, '${proj.id}')">
+          <div class="row-main">
+            <span class="row-num">0${idx + 1}</span>
+            <h3>${proj.title[lang]}</h3>
+          </div>
+          <span class="row-meta">→</span>
+        </button>
+      `).join('');
+    }
+
+    function renderDetail() {
+      const proj = DATA.projects.find(p => p.id === routeState.projectId) || DATA.projects[0];
+      routeState.projectId = proj.id;
+      const t = UI[lang];
+      const imgs = Array.isArray(proj.images) ? proj.images : [];
+      const statusBadge = proj.status === 'in_progress' ? t.statusProgress : t.statusCompleted;
+      const catBadge = proj.category === 'web' ? t.catWebBadge : t.catDesktopBadge;
+
+      document.getElementById('project-detail').innerHTML = `
+        <div class="detail-header">
+          <div class="badges-row">
+            <span class="badge">${statusBadge}</span>
+            <span class="badge">${catBadge}</span>
+          </div>
+          <h2>${proj.title[lang]}</h2>
+          <p class="lead">${proj.description[lang]}</p>
+          <a class="btn primary" href="${proj.video_url}" target="_blank" rel="noopener">${t.openDemo}</a>
+        </div>
+
+        <div class="gallery-wrap">
+          <h3>${t.galleryTitle} (${imgs.length})</h3>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <h3>${t.featuresTitle}</h3>
+            <ul>${proj.features[lang].map(f => `<li>${f}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <h3>${t.techTitle}</h3>
+            <div class="skills">${proj.technologies.map(x => `<span class="chip">${x}</span>`).join('')}</div>
+          </div>
+        </div>
+      `;
+
+      const grid = document.getElementById('gallery-grid');
+      imgs.forEach((src, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'gallery-tile';
+        card.onclick = () => openLightbox(imgs, proj.title[lang], i);
+
+        const img = document.createElement('img');
+        img.src = encodeURI(src);
+        img.alt = `${proj.title[lang]} - ${i + 1}`;
+        img.onerror = () => {
+          card.classList.add('broken');
+          card.title = `Missing: ${src}`;
+        };
+
+        card.appendChild(img);
+        grid.appendChild(card);
+      });
+    }
+
+    function openLightbox(images, title, index) {
+      if (!images.length) return;
+      lbState = { images, title, index, touchStartX: 0 };
+      updateLightbox();
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      const total = lbState.images.length;
+      if (!total) return;
+      lbState.index = (lbState.index + delta + total) % total;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const src = lbState.images[lbState.index];
+      const img = document.getElementById('lb-img');
+      img.src = encodeURI(src);
+      img.alt = `${lbState.title} - ${lbState.index + 1}`;
+      document.getElementById('lb-counter').textContent = `${lbState.index + 1} / ${lbState.images.length}`;
+    }
+
+    init();
+  </script>
+</body>
+</html>

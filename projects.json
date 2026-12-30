@@ -1,0 +1,200 @@
+{
+  "profile": {
+    "photo": "images/profile.jpg",
+    "name": {
+      "en": "MORTEZA ALOKOZAY",
+      "fa": "مرتضی الکوزی"
+    },
+    "role": {
+      "en": "Software Developer",
+      "fa": "توسعه‌دهنده نرم‌افزار"
+    },
+    "location": {
+      "en": "Herat, Afghanistan",
+      "fa": "هرات، افغانستان"
+    },
+    "bio": {
+      "en": "Computer Science student currently in the fourth semester, passionate about software engineering, application development, and database management. Experienced in developing practical software projects, including desktop applications, web-based systems, and database-driven solutions. Interested in solving real-world problems through technology and building reliable, user-friendly software applications.",
+      "fa": "دانشجوی علوم کامپیوتر در سمستر چهارم، علاقه‌مند به مهندسی نرم‌افزار، توسعه اپلیکیشن و مدیریت پایگاه داده. دارای تجربه در ساخت پروژه‌های عملی شامل برنامه‌های دسکتاپ، سیستم‌های تحت وب و راهکارهای دیتابیس‌محور با تمرکز بر حل مسائل واقعی."
+    },
+    "objective": {
+      "en": "To continuously improve my software development skills, gain professional experience, contribute to meaningful software projects, and develop innovative technological solutions to real-world challenges.",
+      "fa": "ارتقای مستمر مهارت‌های توسعه نرم‌افزار، کسب تجربه حرفه‌ای، مشارکت در پروژه‌های اثرگذار و ارائه راهکارهای فناورانه نوآورانه برای چالش‌های واقعی."
+    },
+    "education": {
+      "degree": {
+        "en": "Computer Science",
+        "fa": "علوم کامپیوتر"
+      },
+      "level": {
+        "en": "Fourth Semester",
+        "fa": "سمستر چهارم"
+      },
+      "location": {
+        "en": "Herat, Afghanistan",
+        "fa": "هرات، افغانستان"
+      }
+    },
+    "experience": {
+      "en": "No formal professional employment experience declared. Practical experience gained through independent software development and academic projects.",
+      "fa": "سابقه استخدام رسمی ثبت نشده است؛ تجربه عملی از طریق توسعه مستقل نرم‌افزار و پروژه‌های دانشگاهی به دست آمده است."
+    },
+    "languages": [
+      {
+        "name": { "en": "Persian (Dari)", "fa": "فارسی (دری)" },
+        "level": { "en": "Native", "fa": "مادری" }
+      },
+      {
+        "name": { "en": "English", "fa": "انگلیسی" },
+        "level": { "en": "Good", "fa": "خوب" }
+      }
+    ],
+    "interests": {
+      "en": [
+        "Software Engineering",
+        "Web Application Development",
+        "Desktop Application Development",
+        "Database Management Systems",
+        "Artificial Intelligence",
+        "Computer Vision",
+        "Smart City Technologies"
+      ],
+      "fa": [
+        "مهندسی نرم‌افزار",
+        "توسعه اپلیکیشن‌های وب",
+        "توسعه اپلیکیشن‌های دسکتاپ",
+        "سیستم‌های مدیریت پایگاه داده",
+        "هوش مصنوعی",
+        "بینایی ماشین",
+        "فناوری‌های شهر هوشمند"
+      ]
+    },
+    "contact": {
+      "phone": "0729051868",
+      "email": "morteza.alokozay2024@gmail.com",
+      "whatsapp": "https://wa.me/93729051868"
+    },
+    "skills_groups": [
+      {
+        "title": { "en": "Programming Languages", "fa": "زبان‌های برنامه‌نویسی" },
+        "items": ["Python", "Java", "PHP", "JavaScript"]
+      },
+      {
+        "title": { "en": "Web Development", "fa": "توسعه وب" },
+        "items": ["HTML5", "CSS3"]
+      },
+      {
+        "title": { "en": "Database Technologies", "fa": "تکنولوژی‌های دیتابیس" },
+        "items": ["Oracle Database", "SQL", "Relational Database Design"]
+      },
+      {
+        "title": { "en": "Development Tools", "fa": "ابزارهای توسعه" },
+        "items": ["Visual Studio Code", "IntelliJ IDEA", "XAMPP"]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "coding-game",
+      "status": "completed",
+      "category": "web",
+      "title": {
+        "en": "Coding Game",
+        "fa": "بازی کدنویسی (Coding Game)"
+      },
+      "description": {
+        "en": "Interactive web-based coding game covering all levels, general challenges, JavaScript, and Python practice modules.",
+        "fa": "وب‌سایت تعاملی بازی کدنویسی شامل بخش همه‌جانبه، چالش‌های عمومی و تمرین‌های جاوااسکریپت و پایتون."
+      },
+      "features": {
+        "en": [
+          "All-in-one coding challenges",
+          "General practice mode",
+          "JavaScript and Python tracks"
+        ],
+        "fa": [
+          "چالش‌های جامع کدنویسی",
+          "بخش تمرینی عمومی",
+          "مسیرهای جاوااسکریپت و پایتون"
+        ]
+      },
+      "technologies": ["HTML5", "CSS3", "JavaScript", "Python"],
+      "images": [
+        "images/All.png",
+        "images/General.png",
+        "images/Java Script.png",
+        "images/Python.png"
+      ],
+      "video_url": "https://youtu.be/LINK_VIDEO_CODING_GAME"
+    },
+    {
+      "id": "mobile-shop-erp",
+      "status": "completed",
+      "category": "desktop",
+      "title": {
+        "en": "Mobile Shop Management System",
+        "fa": "سیستم جامع مدیریت موبایل‌فروشی"
+      },
+      "description": {
+        "en": "Local-first desktop application with a Python backend and SQLite database, featuring login, dashboard analytics, warehouse (Anbar), accessories, sales, sales CRUD, invoices, invoice history, recycle bin, reporting, backup, and settings.",
+        "fa": "نرم‌افزار دسکتاپ محلی با بکند پایتون و دیتابیس SQLite شامل ورود، داشبورد، انبار، لوازم جانبی، فروش، مدیریت CRUD فروش، فاکتور، آرشیو فاکتورها، سطل بازیافت، گزارش‌گیری، بکاپ و تنظیمات."
+      },
+      "features": {
+        "en": [
+          "Login, dashboard & warehouse (Anbar) + accessories",
+          "Sales, CRUD sales, invoices & factors archive",
+          "Recycle bin, reporting, backup & settings"
+        ],
+        "fa": [
+          "ورود، داشبورد، انبار و لوازم جانبی",
+          "فروش، CRUD فروش، فاکتور و تاریخچه فاکتورها",
+          "سطل بازیافت، گزارش‌گیری، بکاپ و تنظیمات"
+        ]
+      },
+      "technologies": ["Python", "SQLite", "Desktop UI"],
+      "images": [
+        "images/Anbar.png",
+        "images/Accessories.png",
+        "images/Backup.png",
+        "images/CRUD Seles.png",
+        "images/Dashboard.png",
+        "images/Factor.png",
+        "images/Factors.png",
+        "images/Login.png",
+        "images/Recycle bin.png",
+        "images/Report.png",
+        "images/Seles.png",
+        "images/Setting.png"
+      ],
+      "video_url": "https://youtu.be/LINK_VIDEO_MOBILESHOP"
+    },
+    {
+      "id": "urbanvision-ai",
+      "status": "in_progress",
+      "category": "desktop",
+      "title": {
+        "en": "UrbanVision AI — Traffic Monitoring",
+        "fa": "سیستم هوشمند پایش ترافیک (UrbanVision AI)"
+      },
+      "description": {
+        "en": "In-progress Windows desktop application using PySide6, OpenCV, YOLO, ByteTrack, and SQLite for anonymous vehicle and pedestrian counting without requiring a dedicated GPU.",
+        "fa": "برنامه دسکتاپ در حال توسعه با PySide6، OpenCV، YOLO، ByteTrack و SQLite برای شمارش و تحلیل ناشناس خودرو و عابر پیاده بدون نیاز به کارت گرافیک."
+      },
+      "features": {
+        "en": [
+          "Anonymous tracking without face recognition",
+          "Real SQLite analytics & PyQtGraph charts",
+          "Runs smoothly on Windows 11 CPU-only"
+        ],
+        "fa": [
+          "ردیابی ناشناس بدون تشخیص چهره",
+          "تحلیل واقعی SQLite و نمودارهای زنده",
+          "اجرای روان روی ویندوز ۱۱ بدون کارت گرافیک"
+        ]
+      },
+      "technologies": ["Python 3.12", "PySide6", "OpenCV", "YOLO", "ByteTrack", "SQLite"],
+      "images": ["images/urbanvision.png"],
+      "video_url": "https://youtu.be/LINK_VIDEO_URBANVISION"
+    }
+  ]
+}
