@@ -30,8 +30,7 @@
   <section id="view-cv" class="view active container">
     <div class="profile-card">
       <div class="photo-frame">
-        <img id="profile-photo" class="profile-photo" src="images/profile.jpg" alt="Morteza Alokozay"
-             onerror="this.src='https://via.placeholder.com/240x240/111827/38bdf8?text=MA'">
+        <img id="profile-photo" class="profile-photo" src="images/avatar.jpg" alt="Morteza Alokozay" />
       </div>
       <div class="profile-info">
         <span class="eyebrow" id="profile-eyebrow">Curriculum Vitae</span>
@@ -156,6 +155,15 @@
     let routeState = { view: 'cv', status: null, category: null, projectId: null };
     let lbState = { images: [], title: '', index: 0, touchStartX: 0 };
 
+    const FALLBACK_SVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">' +
+          '<rect width="400" height="300" fill="#111827"/>' +
+          '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="22">MA</text>' +
+        '</svg>'
+      );
+
     const UI = {
       en: {
         eyebrow: 'Curriculum Vitae',
@@ -255,8 +263,14 @@
       }
     };
 
+    function withCacheBust(src) {
+      const clean = encodeURI(src);
+      const sep = clean.includes('?') ? '&' : '?';
+      return `${clean}${sep}v=20261231`;
+    }
+
     async function init() {
-      const res = await fetch('projects.json');
+      const res = await fetch('projects.json?v=20261231', { cache: 'no-store' });
       DATA = await res.json();
       bindEvents();
       applyLanguage();
@@ -289,7 +303,6 @@
         navigate('projects');
       };
 
-      // Lightbox controls
       document.getElementById('lb-close').onclick = closeLightbox;
       document.getElementById('lb-prev').onclick = () => stepLightbox(lang === 'fa' ? 1 : -1);
       document.getElementById('lb-next').onclick = () => stepLightbox(lang === 'fa' ? -1 : 1);
@@ -418,7 +431,13 @@
     function renderProfile() {
       const p = DATA.profile;
       const t = UI[lang];
-      document.getElementById('profile-photo').src = encodeURI(p.photo);
+      const photoEl = document.getElementById('profile-photo');
+      photoEl.onerror = () => {
+        photoEl.onerror = null;
+        photoEl.src = FALLBACK_SVG;
+      };
+      photoEl.src = withCacheBust(p.photo);
+
       document.getElementById('profile-name').textContent = p.name[lang];
       document.getElementById('profile-role').textContent = p.role[lang];
       document.getElementById('profile-location').textContent = `📍 ${p.location[lang]}`;
@@ -475,7 +494,6 @@
         return;
       }
 
-      // فقط عنوان (اسم پروژه) نمایش داده می‌شود
       list.innerHTML = items.map((proj, idx) => `
         <button class="project-row title-only" onclick="navigate('detail', null, null, '${proj.id}')">
           <div class="row-main">
@@ -531,12 +549,14 @@
         card.onclick = () => openLightbox(imgs, proj.title[lang], i);
 
         const img = document.createElement('img');
-        img.src = encodeURI(src);
         img.alt = `${proj.title[lang]} - ${i + 1}`;
         img.onerror = () => {
+          img.onerror = null;
+          img.src = FALLBACK_SVG;
           card.classList.add('broken');
           card.title = `Missing: ${src}`;
         };
+        img.src = withCacheBust(src);
 
         card.appendChild(img);
         grid.appendChild(card);
@@ -570,8 +590,12 @@
     function updateLightbox() {
       const src = lbState.images[lbState.index];
       const img = document.getElementById('lb-img');
-      img.src = encodeURI(src);
       img.alt = `${lbState.title} - ${lbState.index + 1}`;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = FALLBACK_SVG;
+      };
+      img.src = withCacheBust(src);
       document.getElementById('lb-counter').textContent = `${lbState.index + 1} / ${lbState.images.length}`;
     }
 
