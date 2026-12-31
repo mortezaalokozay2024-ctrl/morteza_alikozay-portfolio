@@ -120,10 +120,10 @@
       },
       "technologies": ["HTML5", "CSS3", "JavaScript", "Python"],
       "images": [
-        "images/All.png",
-        "images/General.png",
-        "images/Java Script.png",
-        "images/Python.png"
+        "images/all.png",
+        "images/general.png",
+        "images/java-script.png",
+        "images/python.png"
       ],
       "video_url": "https://youtu.be/LINK_VIDEO_CODING_GAME"
     },
@@ -153,18 +153,18 @@
       },
       "technologies": ["Python", "SQLite", "Desktop UI"],
       "images": [
-        "images/Anbar.png",
-        "images/Accessories.png",
-        "images/Backup.png",
-        "images/CRUD Seles.png",
-        "images/Dashboard.png",
-        "images/Factor.png",
-        "images/Factors.png",
-        "images/Login.png",
-        "images/Recycle bin.png",
-        "images/Report.png",
-        "images/Seles.png",
-        "images/Setting.png"
+        "images/anbar.png",
+        "images/accessories.png",
+        "images/backup.png",
+        "images/crud-seles.png",
+        "images/dashboard.png",
+        "images/factor.png",
+        "images/factors.png",
+        "images/login.png",
+        "images/recycle-bin.png",
+        "images/report.png",
+        "images/seles.png",
+        "images/setting.png"
       ],
       "video_url": "https://youtu.be/LINK_VIDEO_MOBILESHOP"
     },
